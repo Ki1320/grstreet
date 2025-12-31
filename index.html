@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GR_STREET - مجموعة العملات الرقمية الاحترافية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0a4d8f;
+            --secondary-blue: #1e73be;
+            --accent-blue: #00d4ff;
+            --dark-blue: #051f3e;
+            --light-blue: #e8f4fd;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --gray: #f5f7fa;
+            --text-dark: #1a1a2e;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 50%, var(--secondary-blue) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(30, 115, 190, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 40%);
+            animation: bgFloat 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(-20px, 30px); }
+            66% { transform: translate(20px, -20px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5); }
+        }
+
+        .logo h1 {
+            font-family: 'Readex Pro', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--white) 0%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--accent-blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--gold));
+            border-radius: 2px;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        .about-highlight {
+            background: linear-gradient(120deg, var(--light-blue) 0%, rgba(0, 212, 255, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            border-right: 5px solid var(--accent-blue);
+            margin: 2rem 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(10, 77, 143, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 0;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Team Section */
+        .team {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light-blue);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(-10px);
+            background: linear-gradient(135deg, var(--light-blue), rgba(0, 212, 255, 0.15));
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 0;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 1.5s both;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 3rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1.2rem 2.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+            background: var(--white);
+        }
+
+        .contact-btn.primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            color: white;
+        }
+
+        .contact-btn.primary:hover {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-blue));
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+        }
+
+        .contact-btn-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-year {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about, .team {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .contact-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Scroll animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">GR</div>
+                <h1>GR_STREET</h1>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">⭐ منذ 16 نوفمبر 2021</div>
+            <h2>
+                بناء جيل من <span class="hero-highlight">المتداولين الناجحين</span><br>
+                في عالم العملات الرقمية
+            </h2>
+            <p>
+                نحن لسنا مجرد مجموعة، بل مجتمع متكامل من المحترفين والمتعلمين الذين يسعون لتحقيق النجاح المالي من خلال التعليم الصحيح والتوجيه الدقيق
+            </p>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card" style="animation-delay: 0.2s;">
+                <div class="stat-number">4+</div>
+                <div class="stat-label">سنوات من الخبرة</div>
+            </div>
+            <div class="stat-card" style="animation-delay: 0.4s;">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">متداول ناجح</div>
+            </div>
+            <div class="stat-card" style="animation-delay: 0.6s;">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">دعم مستمر</div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section class="about">
+            <h2 class="section-title">من نحن</h2>
+            <p class="about-text">
+                <strong>GR_STREET</strong> هي مجموعة متخصصة رائدة في مجال أسواق المال، وتحديداً العملات الرقمية. تأسست في <strong>16 نوفمبر 2021</strong> برؤية واضحة: بناء أسطول من المتداولين الناجحين المُفعمين بالوعي والمعرفة من خلال التعليم المهني والتوجيهات الدقيقة.
+            </p>
+
+            <div class="about-highlight">
+                <p class="about-text" style="margin: 0;">
+                    نضم فريقاً من <strong>الكفاءات المتخصصة</strong> في المجال الاقتصادي والتحليل الفني والأساسي، مما يمنحنا القدرة على تقديم رؤى استثمارية دقيقة ومدروسة. نتميز باستراتيجياتنا المرنة التي تتكيف مع تقلبات السوق، مما يضمن لأعضائنا البقاء في الصدارة دائماً.
+                </p>
+            </div>
+
+            <p class="about-text">
+                نؤمن بأن النجاح في عالم التداول لا يأتي من الحظ، بل من <strong>المعرفة العميقة، والتخطيط الاستراتيجي، وإدارة المخاطر الذكية</strong>. لذلك، نركز على تزويد أعضائنا بالأدوات والمعرفة اللازمة لاتخاذ قرارات مستنيرة وتحقيق أهدافهم المالية.
+            </p>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <h2 class="section-title" style="color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">خدماتنا المميزة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>صفقات احترافية متنوعة</h3>
+                    <p>نقدم صفقات مضاربية سريعة ومتوسطة المدى بالإضافة إلى فرص استثمارية طويلة الأجل، مدروسة بعناية لتحقيق أفضل العوائد</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔄</div>
+                    <h3>تحديثات لحظية للسوق</h3>
+                    <p>متابعة مستمرة ودقيقة لوضع السوق مع تحديثات أسبوعية شاملة وتنبيهات لحظية للفرص والمخاطر</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>إدارة رأس المال الاحترافية</h3>
+                    <p>توجيهات مخصصة لإدارة رؤوس الأموال والصفقات بطريقة علمية تضمن الحفاظ على رأس المال وتعظيم الأرباح</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>استراتيجيات ديناميكية</h3>
+                    <p>نطور استراتيجيات تداول جديدة ومبتكرة بناءً على تحليل دقيق لوضع السوق الحالي، مما يضمن التكيف السريع مع المتغيرات</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>توفير USDT للأعضاء</h3>
+                    <p>نوفر خدمة حصرية لتأمين USDT لأعضائنا، مما يسهل عليهم الدخول في الصفقات والاستثمارات بسرعة وأمان</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>تعليم شامل ومستمر</h3>
+                    <p>برامج تدريبية متكاملة تغطي جميع جوانب التداول من الأساسيات إلى الاستراتيجيات المتقدمة، مع متابعة مستمرة لتطور الأعضاء</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Features -->
+        <section class="team">
+            <h2 class="section-title">ما يميزنا</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🎓</div>
+                    <div class="feature-text">فريق من الخبراء الاقتصاديين</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">تحليلات فنية وأساسية دقيقة</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-text">استراتيجيات مرنة ومختبرة</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">استجابة سريعة لتغيرات السوق</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <div class="feature-text">مجتمع داعم ومتفاعل</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">نتائج ملموسة وموثقة</div>
+                </div>
+            </div>
+
+            <div class="about-highlight" style="margin-top: 3rem;">
+                <p class="about-text" style="margin: 0; text-align: center; font-size: 1.2rem;">
+                    <strong>انضم إلى GR_STREET اليوم</strong> وكن جزءاً من مجتمع المتداولين الناجحين الذين يحققون أهدافهم المالية بثقة ومعرفة 🚀
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact">
+            <h2 class="contact-title">تواصل معنا</h2>
+            <p class="contact-subtitle">جميع روابط التواصل والمنصات في مكان واحد</p>
+            
+            <div class="contact-buttons">
+                <a href="https://linktr.ee/gr.crypto" target="_blank" class="contact-btn primary" style="font-size: 1.2rem; padding: 1.5rem 3rem;">
+                    <span class="contact-btn-icon">🔗</span>
+                    <span>GR STREET</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© <span class="footer-year">2021 - 2025</span> GR_STREET - جميع الحقوق محفوظة</p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">بناء جيل من المتداولين الناجحين 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll animation for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('.service-card, .stat-card, .feature-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+
+            // Add smooth scroll to anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
